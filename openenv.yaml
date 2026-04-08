@@ -1,0 +1,59 @@
+name: SudoEnv
+description: Sudoku game environment for the OpenEnv Hackathon.
+
+tasks:
+  easy:
+    description: "An easy Sudoku puzzle with many starting clues."
+    difficulty: "easy"
+
+  medium:
+    description: "A medium Sudoku puzzle with moderate starting clues."
+    difficulty: "medium"
+
+  hard:
+    description: "A hard Sudoku puzzle with few starting clues."
+    difficulty: "hard"
+
+action:
+  type: object
+  required:
+    - row
+    - column
+    - value
+  properties:
+    row:
+      type: integer
+      description: The row index (0-8)
+    column:
+      type: integer
+      description: The column index (0-8)
+    value:
+      type: integer
+      description: The value to place in the cell (1-9)
+
+observation:
+  type: object
+  required:
+    - board
+    - legal_actions
+    - reward
+    - done
+  properties:
+    board:
+      type: array
+      description: "9x9 grid representing the Sudoku board, where 0 means empty."
+      items:
+        type: array
+        items:
+          type: integer
+    legal_actions:
+      type: array
+      description: "List of (row, column) pairs representing empty cells available for play."
+      items:
+        type: array
+        items:
+          type: integer
+    reward:
+      type: number
+    done:
+      type: boolean
