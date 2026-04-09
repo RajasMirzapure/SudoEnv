@@ -52,7 +52,7 @@ class SudoEnvironment(Environment):
         value = action.value
         
         self.step_count += 1
-        reward = 0.0
+        reward = 0.05
         done = False
 
         # --- VALIDATION ---
@@ -63,7 +63,7 @@ class SudoEnvironment(Environment):
         if is_starting_clue or breaks_rules:
             # Illegal Move! Give a strike.
             self.illegal_move_count += 1
-            reward = -1.0  # Punishment
+            reward = 0.01  # Punishment (normalized to 0.01)
 
             # Check 3-Strike Rule
             if self.illegal_move_count >= 3:
@@ -81,7 +81,7 @@ class SudoEnvironment(Environment):
             if self.isDone():
                 self.puzzle_solved = True
                 done = True
-                reward = 1.0  # Big reward for winning
+                reward = 0.99  # Big reward for winning (normalized to 0.99)
 
         # --- MAX STEPS CHECK ---
         if self.step_count >= 200:
@@ -94,7 +94,7 @@ class SudoEnvironment(Environment):
         return self.observ(reward, done)
     
 
-    def observ(self, reward=0.0, done=False):
+    def observ(self, reward=0.05, done=False):
         """
         Takes a snapshot of the current game to send back to the agent.
         """

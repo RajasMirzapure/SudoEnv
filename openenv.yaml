@@ -5,14 +5,17 @@ tasks:
   easy:
     description: "An easy Sudoku puzzle with many starting clues."
     difficulty: "easy"
+    score: 0.3
 
   medium:
     description: "A medium Sudoku puzzle with moderate starting clues."
     difficulty: "medium"
+    score: 0.6
 
   hard:
     description: "A hard Sudoku puzzle with few starting clues."
     difficulty: "hard"
+    score: 0.9
 
 action:
   type: object
